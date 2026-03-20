@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARAIS — 未来个人助手设计概念图</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --border: #1e293b;
+    --accent: #6366f1;
+    --accent-light: #818cf8;
+    --cyan: #22d3ee;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--accent-light), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .hero .badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--accent);
+    color: var(--accent-light);
+    text-transform: uppercase;
+  }
+
+  /* ── Architecture SVG Section ── */
+  .arch-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .arch-section h2 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+    color: var(--text);
+  }
+
+  .arch-svg-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 20px;
+    overflow-x: auto;
+  }
+
+  svg text { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+  /* ── Feature Cards ── */
+  .features {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+
+  .features h2 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 36px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .icon-purple { background: rgba(99,102,241,0.15); }
+  .icon-cyan   { background: rgba(34,211,238,0.15); }
+  .icon-green  { background: rgba(52,211,153,0.15); }
+  .icon-amber  { background: rgba(251,191,36,0.15); }
+  .icon-rose   { background: rgba(251,113,133,0.15); }
+  .icon-blue   { background: rgba(56,189,248,0.15); }
+
+  /* ── Data Flow Section ── */
+  .flow-section {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+  }
+
+  .flow-section h2 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+  }
+
+  .flow-svg-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 20px;
+    overflow-x: auto;
+  }
+
+  /* ── Principles ── */
+  .principles {
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+  }
+
+  .principles h2 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 36px;
+  }
+
+  .principle-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .principle-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+  }
+
+  .principle-item .num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .principle-item h4 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .principle-item p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .pulse { animation: pulse 2.5s ease-in-out infinite; }
+
+  @keyframes dash {
+    to { stroke-dashoffset: -20; }
+  }
+
+  .animated-dash {
+    stroke-dasharray: 8 6;
+    animation: dash 1.2s linear infinite;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ Hero ════════════ -->
+<section class="hero">
+  <div class="badge">Design Concept 2026</div>
+  <h1>ARAIS</h1>
+  <p class="subtitle">
+    <strong>A</strong>daptive · <strong>R</strong>easoning · <strong>A</strong>utonomous · <strong>I</strong>ntelligent · <strong>S</strong>ystem<br>
+    下一代自适应个人智能助手 — 理解你、陪伴你、为你而进化
+  </p>
+</section>
+
+<!-- ════════════ System Architecture ════════════ -->
+<section class="arch-section">
+  <h2>🏗 系统架构总览</h2>
+  <div class="arch-svg-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" width="100%" height="auto">
+      <defs>
+        <linearGradient id="gPurple" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6366f1"/>
+          <stop offset="100%" stop-color="#818cf8"/>
+        </linearGradient>
+        <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#06b6d4"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+        <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#10b981"/>
+          <stop offset="100%" stop-color="#34d399"/>
+        </linearGradient>
+        <linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#fbbf24"/>
+        </linearGradient>
+        <linearGradient id="gRose" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e11d48"/>
+          <stop offset="100%" stop-color="#fb7185"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#475569"/>
+        </marker>
+        <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#22d3ee"/>
+        </marker>
+      </defs>
+
+      <!-- Background grid dots -->
+      <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="0.6" fill="#1e293b"/>
+      </pattern>
+      <rect width="1040" height="620" fill="url(#dots)" rx="8"/>
+
+      <!-- ── Layer Labels ── -->
+      <text x="20" y="38" fill="#475569" font-size="11" font-weight="600" letter-spacing="0.1em">交互层 INTERACTION LAYER</text>
+      <line x1="20" y1="46" x2="1020" y2="46" stroke="#1e293b" stroke-width="1"/>
+
+      <text x="20" y="188" fill="#475569" font-size="11" font-weight="600" letter-spacing="0.1em">认知核心 COGNITIVE CORE</text>
+      <line x1="20" y1="196" x2="1020" y2="196" stroke="#1e293b" stroke-width="1"/>
+
+      <text x="20" y="388" fill="#475569" font-size="11" font-weight="600" letter-spacing="0.1em">能力层 CAPABILITY LAYER</text>
+      <line x1="20" y1="396" x2="1020" y2="396" stroke="#1e293b" stroke-width="1"/>
+
+      <text x="20" y="528" fill="#475569" font-size="11" font-weight="600" letter-spacing="0.1em">基础设施 INFRASTRUCTURE</text>
+      <line x1="20" y1="536" x2="1020" y2="536" stroke="#1e293b" stroke-width="1"/>
+
+      <!-- ════════ INTERACTION LAYER ════════ -->
+      <!-- Voice -->
+      <rect x="40" y="62" width="140" height="64" rx="10" fill="#111827" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="110" y="88" text-anchor="middle" fill="url(#gPurple)" font-size="13" font-weight="700">🎙 语音交互</text>
+      <text x="110" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">自然语言 · 情感语调</text>
+
+      <!-- Vision -->
+      <rect x="210" y="62" width="140" height="64" rx="10" fill="#111827" stroke="#06b6d4" stroke-width="1.5"/>
+      <text x="280" y="88" text-anchor="middle" fill="url(#gCyan)" font-size="13" font-weight="700">👁 视觉感知</text>
+      <text x="280" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">AR/VR · 手势 · 表情</text>
+
+      <!-- Text -->
+      <rect x="380" y="62" width="140" height="64" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+      <text x="450" y="88" text-anchor="middle" fill="url(#gGreen)" font-size="13" font-weight="700">⌨ 文本对话</text>
+      <text x="450" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">多轮对话 · 上下文记忆</text>
+
+      <!-- IoT -->
+      <rect x="550" y="62" width="140" height="64" rx="10" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="620" y="88" text-anchor="middle" fill="url(#gAmber)" font-size="13" font-weight="700">📡 IoT 感知</text>
+      <text x="620" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">传感器 · 环境数据</text>
+
+      <!-- Biometric -->
+      <rect x="720" y="62" width="140" height="64" rx="10" fill="#111827" stroke="#e11d48" stroke-width="1.5"/>
+      <text x="790" y="88" text-anchor="middle" fill="url(#gRose)" font-size="13" font-weight="700">💓 生物信号</text>
+      <text x="790" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">心率 · 脑电 · 健康</text>
+
+      <!-- Haptic -->
+      <rect x="890" y="62" width="130" height="64" rx="10" fill="#111827" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="955" y="88" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">🤲 触觉反馈</text>
+      <text x="955" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">力反馈 · 温度</text>
+
+      <!-- ════════ Down arrows ════════ -->
+      <line x1="110" y1="126" x2="110" y2="210" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="280" y1="126" x2="280" y2="210" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="450" y1="126" x2="450" y2="210" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="620" y1="126" x2="620" y2="210" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="790" y1="126" x2="790" y2="210" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="955" y1="126" x2="955" y2="210" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+
+      <!-- ════════ COGNITIVE CORE ════════ -->
+      <!-- Central brain box -->
+      <rect x="160" y="210" width="720" height="150" rx="14" fill="#0f172a" stroke="url(#gPurple)" stroke-width="2" filter="url(#glow)"/>
+
+      <!-- Inner modules -->
+      <rect x="185" y="228" width="155" height="54" rx="8" fill="#1e1b4b" stroke="#4f46e5" stroke-width="1"/>
+      <text x="262" y="252" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="700">🧠 推理引擎</text>
+      <text x="262" y="268" text-anchor="middle" fill="#6366f1" font-size="9">CoT · ToT · 因果推理</text>
+
+      <rect x="360" y="228" width="155" height="54" rx="8" fill="#1e1b4b" stroke="#4f46e5" stroke-width="1"/>
+      <text x="437" y="252" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="700">🎯 意图理解</text>
+      <text x="437" y="268" text-anchor="middle" fill="#6366f1" font-size="9">多模态融合 · 隐式意图</text>
+
+      <rect x="535" y="228" width="155" height="54" rx="8" fill="#1e1b4b" stroke="#4f46e5" stroke-width="1"/>
+      <text x="612" y="252" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="700">🗂 记忆系统</text>
+      <text x="612" y="268" text-anchor="middle" fill="#6366f1" font-size="9">短期 · 长期 · 情景记忆</text>
+
+      <rect x="710" y="228" width="145" height="54" rx="8" fill="#1e1b4b" stroke="#4f46e5" stroke-width="1"/>
+      <text x="782" y="252" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="700">💡 元认知</text>
+      <text x="782" y="268" text-anchor="middle" fill="#6366f1" font-size="9">自我反思 · 置信度</text>
+
+      <!-- Second row -->
+      <rect x="185" y="296" width="155" height="50" rx="8" fill="#0c1e2e" stroke="#0891b2" stroke-width="1"/>
+      <text x="262" y="318" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="700">🧬 个性化模型</text>
+      <text x="262" y="334" text-anchor="middle" fill="#06b6d4" font-size="9">用户画像 · 习惯学习</text>
+
+      <rect x="360" y="296" width="155" height="50" rx="8" fill="#0c1e2e" stroke="#0891b2" stroke-width="1"/>
+      <text x="437" y="318" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="700">😊 情感计算</text>
+      <text x="437" y="334" text-anchor="middle" fill="#06b6d4" font-size="9">情绪识别 · 共情应答</text>
+
+      <rect x="535" y="296" width="155" height="50" rx="8" fill="#0c1e2e" stroke="#0891b2" stroke-width="1"/>
+      <text x="612" y="318" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="700">📋 任务规划</text>
+      <text x="612" y="334" text-anchor="middle" fill="#06b6d4" font-size="9">目标分解 · 调度优化</text>
+
+      <rect x="710" y="296" width="145" height="50" rx="8" fill="#0c1e2e" stroke="#0891b2" stroke-width="1"/>
+      <text x="782" y="318" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="700">🔄 持续学习</text>
+      <text x="782" y="334" text-anchor="middle" fill="#06b6d4" font-size="9">增量训练 · 反馈回路</text>
+
+      <!-- Pulsing core indicator -->
+      <circle cx="520" cy="285" r="4" fill="#818cf8" class="pulse"/>
+
+      <!-- ════════ Down arrows to Capability ════════ -->
+      <line x1="340" y1="360" x2="240" y2="410" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="440" y1="360" x2="440" y2="410" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="600" y1="360" x2="600" y2="410" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="700" y1="360" x2="800" y2="410" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+
+      <!-- ════════ CAPABILITY LAYER ════════ -->
+      <rect x="40" y="410" width="170" height="56" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+      <text x="125" y="434" text-anchor="middle" fill="url(#gGreen)" font-size="12" font-weight="700">📅 生活管理</text>
+      <text x="125" y="452" text-anchor="middle" fill="#94a3b8" font-size="9">日程 · 提醒 · 健康建议</text>
+
+      <rect x="230" y="410" width="170" height="56" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+      <text x="315" y="434" text-anchor="middle" fill="url(#gGreen)" font-size="12" font-weight="700">💼 工作协同</text>
+      <text x="315" y="452" text-anchor="middle" fill="#94a3b8" font-size="9">邮件 · 会议 · 文档生成</text>
+
+      <rect x="420" y="410" width="170" height="56" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+      <text x="505" y="434" text-anchor="middle" fill="url(#gGreen)" font-size="12" font-weight="700">🎓 知识助手</text>
+      <text x="505" y="452" text-anchor="middle" fill="#94a3b8" font-size="9">学习 · 搜索 · 知识图谱</text>
+
+      <rect x="610" y="410" width="170" height="56" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+      <text x="695" y="434" text-anchor="middle" fill="url(#gGreen)" font-size="12" font-weight="700">🏠 智能家居</text>
+      <text x="695" y="452" text-anchor="middle" fill="#94a3b8" font-size="9">设备控制 · 场景联动</text>
+
+      <rect x="800" y="410" width="170" height="56" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+      <text x="885" y="434" text-anchor="middle" fill="url(#gGreen)" font-size="12" font-weight="700">🛒 消费决策</text>
+      <text x="885" y="452" text-anchor="middle" fill="#94a3b8" font-size="9">比价 · 推荐 · 自动下单</text>
+
+      <!-- ════════ Down arrows to Infra ════════ -->
+      <line x1="315" y1="466" x2="315" y2="550" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="505" y1="466" x2="505" y2="550" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <line x1="695" y1="466" x2="695" y2="550" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+
+      <!-- ════════ INFRASTRUCTURE ════════ -->
+      <rect x="40" y="550" width="195" height="52" rx="10" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+      <text x="137" y="574" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">☁️ 端-边-云协同</text>
+      <text x="137" y="590" text-anchor="middle" fill="#64748b" font-size="9">本地推理 · 边缘加速 · 云端训练</text>
+
+      <rect x="260" y="550" width="175" height="52" rx="10" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+      <text x="347" y="574" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">🔐 隐私安全</text>
+      <text x="347" y="590" text-anchor="middle" fill="#64748b" font-size="9">联邦学习 · 差分隐私 · TEE</text>
+
+      <rect x="460" y="550" width="175" height="52" rx="10" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+      <text x="547" y="574" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">⚡ 实时计算</text>
+      <text x="547" y="590" text-anchor="middle" fill="#64748b" font-size="9">流式推理 · 低延迟响应</text>
+
+      <rect x="660" y="550" width="175" height="52" rx="10" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+      <text x="747" y="574" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">🗄 数据湖</text>
+      <text x="747" y="590" text-anchor="middle" fill="#64748b" font-size="9">向量存储 · 图数据库 · 时序DB</text>
+
+      <rect x="860" y="550" width="160" height="52" rx="10" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+      <text x="940" y="574" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">🔌 API 网关</text>
+      <text x="940" y="590" text-anchor="middle" fill="#64748b" font-size="9">第三方服务 · 插件生态</text>
+
+      <!-- ── Animated data flow lines ── -->
+      <line x1="20" y1="170" x2="1020" y2="170" stroke="#22d3ee" stroke-width="0.6" class="animated-dash" opacity="0.4"/>
+      <line x1="20" y1="490" x2="1020" y2="490" stroke="#22d3ee" stroke-width="0.6" class="animated-dash" opacity="0.4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════ Core Features ════════════ -->
+<section class="features">
+  <h2>✨ 核心能力模块</h2>
+  <div class="feature-grid">
+
+    <div class="card">
+      <div class="card-icon icon-purple">🧠</div>
+      <h3>深度推理引擎</h3>
+      <p>基于 Chain-of-Thought 与 Tree-of-Thought 的混合推理架构，支持因果推断、反事实推理和多步骤逻辑链，让助手具备真正的"思考"能力而非简单的模式匹配。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon icon-cyan">🧬</div>
+      <h3>自适应个性化</h3>
+      <p>通过持续学习构建动态用户画像，理解你的沟通风格、决策偏好与生活节奏。每一次交互都让助手更了解你，提供越来越精准的个性化服务。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon icon-green">😊</div>
+      <h3>情感计算与共情</h3>
+      <p>融合语音语调分析、面部微表情识别与文本情感检测，实时感知用户情绪状态。在你需要支持时给予温暖回应，在你专注时保持安静陪伴。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon icon-amber">🗂</div>
+      <h3>三级记忆架构</h3>
+      <p><strong>工作记忆</strong>保持当前对话上下文，<strong>情景记忆</strong>记录重要生活事件与交互历史，<strong>语义记忆</strong>积累你的知识偏好。支持遗忘曲线模拟与记忆巩固。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon icon-rose">📋</div>
+      <h3>自主任务规划</h3>
+      <p>将复杂目标自动分解为可执行的子任务链，智能调度执行顺序，监控进度并处理异常。支持多助手协作完成跨领域复杂任务。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon icon-blue">🔐</div>
+      <h3>隐私优先架构</h3>
+      <p>采用端侧优先推理策略，敏感数据永不离开设备。结合联邦学习实现模型进化，差分隐私保护训练数据，可信执行环境保障云端计算安全。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ Data Flow ════════════ -->
+<section class="flow-section">
+  <h2>🔄 数据与交互流程</h2>
+  <div class="flow-svg-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 320" width="100%" height="auto">
+      <defs>
+        <marker id="arrowFlow" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#818cf8"/>
+        </marker>
+      </defs>
+
+      <pattern id="dots2" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="0.6" fill="#1e293b"/>
+      </pattern>
+      <rect width="1040" height="320" fill="url(#dots2)" rx="8"/>
+
+      <!-- Step 1: User Input -->
+      <rect x="30" y="110" width="130" height="100" rx="12" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="95" y="148" text-anchor="middle" fill="#a5b4fc" font-size="28">👤</text>
+      <text x="95" y="175" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">用户输入</text>
+      <text x="95" y="193" text-anchor="middle" fill="#818cf8" font-size="9">多模态信号</text>
+
+      <!-- Arrow 1→2 -->
+      <line x1="160" y1="160" x2="210" y2="160" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrowFlow)"/>
+
+      <!-- Step 2: Perception -->
+      <rect x="215" y="110" width="130" height="100" rx="12" fill="#0c1e2e" stroke="#06b6d4" stroke-width="1.5"/>
+      <text x="280" y="148" text-anchor="middle" fill="#67e8f9" font-size="28">👁</text>
+      <text x="280" y="175" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">感知融合</text>
+      <text x="280" y="193" text-anchor="middle" fill="#06b6d4" font-size="9">语音+视觉+文本</text>
+
+      <!-- Arrow 2→3 -->
+      <line x1="345" y1="160" x2="395" y2="160" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrowFlow)"/>
+
+      <!-- Step 3: Understanding -->
+      <rect x="400" y="110" width="130" height="100" rx="12" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="465" y="148" text-anchor="middle" fill="#a5b4fc" font-size="28">🧠</text>
+      <text x="465" y="175" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">意图推理</text>
+      <text x="465" y="193" text-anchor="middle" fill="#818cf8" font-size="9">理解 + 记忆检索</text>
+
+      <!-- Arrow 3→4 -->
+      <line x1="530" y1="160" x2="580" y2="160" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrowFlow)"/>
+
+      <!-- Step 4: Planning -->
+      <rect x="585" y="110" width="130" height="100" rx="12" fill="#0c2018" stroke="#10b981" stroke-width="1.5"/>
+      <text x="650" y="148" text-anchor="middle" fill="#6ee7b7" font-size="28">📋</text>
+      <text x="650" y="175" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">任务规划</text>
+      <text x="650" y="193" text-anchor="middle" fill="#10b981" font-size="9">分解 + 调度执行</text>
+
+      <!-- Arrow 4→5 -->
+      <line x1="715" y1="160" x2="765" y2="160" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrowFlow)"/>
+
+      <!-- Step 5: Action -->
+      <rect x="770" y="110" width="130" height="100" rx="12" fill="#1c1007" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="835" y="148" text-anchor="middle" fill="#fcd34d" font-size="28">⚡</text>
+      <text x="835" y="175" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">执行与反馈</text>
+      <text x="835" y="193" text-anchor="middle" fill="#f59e0b" font-size="9">API调用 + 结果呈现</text>
+
+      <!-- Feedback loop arrow (bottom) -->
+      <path d="M835,215 L835,270 L95,270 L95,215" fill="none" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#arrowFlow)"/>
+      <text x="465" y="290" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="600">反馈回路 · 持续学习 · 记忆更新</text>
+
+      <!-- Top labels -->
+      <text x="95" y="90" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">STEP 1</text>
+      <text x="280" y="90" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">STEP 2</text>
+      <text x="465" y="90" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">STEP 3</text>
+      <text x="650" y="90" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">STEP 4</text>
+      <text x="835" y="90" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">STEP 5</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════ Design Principles ════════════ -->
+<section class="principles">
+  <h2>🎯 设计原则</h2>
+  <div class="principle-list">
+
+    <div class="principle-item">
+      <div class="num">1</div>
+      <h4>用户主权</h4>
+      <p>数据所有权归属用户，助手是工具而非主宰。用户可随时审查、修改、删除所有数据。</p>
+    </div>
+
+    <div class="principle-item">
+      <div class="num">2</div>
+      <h4>渐进信任</h4>
+      <p>权限按需逐步开放，从被动响应到主动建议，再到自主行动，每一步都需用户确认。</p>
+    </div>
+
+    <div class="principle-item">
+      <div class="num">3</div>
+      <h4>可解释性</h4>
+      <p>每个决策都可追溯推理路径，用户可以问"为什么"，助手必须给出清晰合理的解释。</p>
+    </div>
+
+    <div class="principle-item">
+      <div class="num">4</div>
+      <h4>最小干扰</h4>
+      <p>感知用户当前状态与注意力，在合适的时机以合适的方式介入，绝不打断专注状态。</p>
+    </div>
+
+    <div class="principle-item">
+      <div class="num">5</div>
+      <h4>优雅降级</h4>
+      <p>网络中断时切换本地推理，算力不足时简化输出，始终保证基础功能可用。</p>
+    </div>
+
+    <div class="principle-item">
+      <div class="num">6</div>
+      <h4>开放生态</h4>
+      <p>标准化插件接口，第三方开发者可扩展能力。用户自由选择服务提供商，避免锁定。</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  ARAIS Design Concept &copy; 2026 &mdash; Adaptive · Reasoning · Autonomous · Intelligent · System
+</footer>
+
+</body>
+</html>
